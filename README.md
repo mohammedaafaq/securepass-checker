@@ -1,71 +1,49 @@
 # 🔐 SecurePass Checker
 
-A lightweight, responsive Password Strength Checker built using HTML, CSS, and JavaScript.  
-It provides real-time feedback on password strength based on length, uppercase letters, numbers, and special characters.
+A privacy-first password strength checker and secure password generator built with vanilla HTML, CSS, and JavaScript.
 
----
+**Live demo:** https://mohammedaafaq.github.io/securepass-checker/
 
-## 📌 Features
+## Features
 
-- ✅ Real-time password strength analysis
-- ✅ Checks for length, uppercase, numbers, and symbols
-- ✅ Visual strength indicator (Weak, Medium, Strong)
-- ✅ Responsive and mobile-friendly design
-- ✅ Simple, clean, and easy-to-use interface
+- Real-time password strength estimate and five-point security checklist
+- Secure password generation using the browser Web Crypto API
+- Adjustable password length (8–32 characters)
+- Optional uppercase, lowercase, numbers, and symbols
+- Show/hide password and one-click copy
+- Responsive dark interface for desktop and mobile
+- Client-side processing: passwords are not sent to a server
 
----
+## Run locally
 
-## 🛠️ Tech Stack
+1. Clone this repository.
+2. Open `index.html` in a modern browser.
+3. Enter a password to view the live analysis, or generate a new one.
 
-- HTML5  
-- CSS3  
-- JavaScript
+No build tools, dependencies, or backend are required.
 
----
+## Privacy and security notes
 
-## 🚀 Getting Started
+Password analysis runs locally in your browser. Generated passwords use `crypto.getRandomValues()`; generation will show an error if secure randomness is unavailable. Use a unique password for every account and store it in a reputable password manager.
 
-1. Clone the repository or download the ZIP.
-2. Open `index.html` in your browser.
-3. Start typing in the password field to see strength analysis in action.
+The strength meter is an educational estimate, not a guarantee that a password is safe or has not appeared in a data breach. This project does not transmit passwords to an external service.
 
----
+## Tech stack
 
-## 📸 Screenshot
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- Web Crypto API
 
-![SecurePass Checker Screenshot](screenshot.png)  
-*Real-time password strength feedback based on complexity.*
+## Deployment
 
----
+The project is configured for GitHub Pages through the workflow in `.github/workflows/deploy.yml`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions** if it is not already selected.
 
-## 📁 File Structure
+## License
 
-securepass-checker/
-│
-├── index.html # Main structure of the web page
-├── style.css # Styling and layout
-├── script.js # Password strength logic
-├── screenshot.png # App preview image
-└── README.md # Project overview
+MIT — see [LICENSE](LICENSE).
 
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!  
-Feel free to fork this repo and submit a pull request.
-
----
-
-## 📄 License
-
-This project is open-source and free to use under the [MIT License](LICENSE).
-
----
-
-## 🙋‍♂️ Author
+## Author
 
 **Mohammed Aafaq**  
-[GitHub Profile](https://github.com/mohammedaafaq) • [LinkedIn](https://www.linkedin.com/in/mohammed-aafaq-dev/)
-
+[GitHub](https://github.com/mohammedaafaq) · [LinkedIn](https://www.linkedin.com/in/mohammed-aafaq-dev/)
