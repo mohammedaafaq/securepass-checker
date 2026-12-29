@@ -1,20 +1,114 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Password Strength Checker</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
-  <link rel="stylesheet" href="./css/style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="SecurePass is a privacy-first password strength checker and secure password generator. Analyze password quality instantly in your browser.">
+  <meta property="og:title" content="SecurePass — Password Security, Made Simple">
+  <meta property="og:description" content="Check password strength and generate stronger passwords. Your password stays in your browser.">
+  <title>SecurePass — Password Security, Made Simple</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./script.js" defer></script>
 </head>
 <body>
-  
-  <div class="container">
-    <h2>Password Strength Checker</h2>
-    <input type="password" id="password" placeholder="Enter password" oninput="checkStrength()" >
-    <p id="strength">Strength: </p>
-  </div>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="SecurePass home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>secure<span class="brand-accent">pass</span></span>
+      </a>
+      <div class="privacy-pill"><span class="status-dot"></span> Private by design</div>
+    </header>
 
-  <script src="./js/Pswdchk.js"></script>
+    <section class="intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> PERSONAL PASSWORD SECURITY</p>
+      <h1>Make every password<br><span class="gradient-text">count.</span></h1>
+      <p class="intro-copy">Check password strength and create stronger credentials in seconds. Simple tools, smarter security.</p>
+    </section>
+
+    <section class="workspace" aria-label="Password security tools">
+      <article class="panel checker-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">01 / ANALYZE</p>
+            <h2>Password strength</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">⌁</span>
+        </div>
+        <label class="field-label" for="password">Your password</label>
+        <div class="password-field">
+          <input id="password" type="password" placeholder="Enter a password to check" autocomplete="new-password" spellcheck="false" autocapitalize="off" aria-describedby="privacy-note">
+          <button class="icon-button" id="toggle-password" type="button" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.3-6 9.5-6 9.5 6 9.5 6-3.3 6-9.5 6-9.5-6-9.5-6Z"/><circle cx="12" cy="12" r="2.7"/></svg>
+          </button>
+        </div>
+        <div class="strength-row">
+          <span class="field-label">Strength estimate</span>
+          <strong id="strength-label" class="strength-label" aria-live="polite">Waiting for input</strong>
+        </div>
+        <div class="strength-track" role="progressbar" aria-label="Password strength" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" id="strength-meter">
+          <span id="strength-fill"></span>
+        </div>
+        <p class="strength-hint" id="strength-hint">Enter a password to see how it measures up.</p>
+
+        <div class="divider"></div>
+        <div class="requirements-heading">
+          <h3>Security checklist</h3>
+          <span id="requirements-count">0 / 5 complete</span>
+        </div>
+        <ul class="requirements" id="requirements">
+          <li data-rule="length"><span class="check-icon">✓</span><span>At least 12 characters</span></li>
+          <li data-rule="lower"><span class="check-icon">✓</span><span>Lowercase letter (a–z)</span></li>
+          <li data-rule="upper"><span class="check-icon">✓</span><span>Uppercase letter (A–Z)</span></li>
+          <li data-rule="number"><span class="check-icon">✓</span><span>Number (0–9)</span></li>
+          <li data-rule="symbol"><span class="check-icon">✓</span><span>Special character (!@#$…)</span></li>
+        </ul>
+        <p class="privacy-note" id="privacy-note"><span aria-hidden="true">⌑</span> Your password is checked locally and is never sent to a server.</p>
+      </article>
+
+      <article class="panel generator-panel">
+        <div class="panel-heading">
+          <div>
+            <p class="panel-kicker">02 / GENERATE</p>
+            <h2>Create a password</h2>
+          </div>
+          <span class="heading-icon" aria-hidden="true">✳</span>
+        </div>
+        <p class="generator-copy">Generate a strong, random password using your browser's secure random number generator.</p>
+        <div class="length-heading">
+          <label class="field-label" for="length">Password length</label>
+          <output id="length-value" for="length">16</output>
+        </div>
+        <input id="length" class="length-slider" type="range" min="8" max="32" value="16">
+        <div class="range-labels"><span>8 characters</span><span>32 characters</span></div>
+
+        <div class="options">
+          <label class="option"><input type="checkbox" id="include-uppercase" checked><span class="custom-check"></span> Uppercase</label>
+          <label class="option"><input type="checkbox" id="include-lowercase" checked><span class="custom-check"></span> Lowercase</label>
+          <label class="option"><input type="checkbox" id="include-numbers" checked><span class="custom-check"></span> Numbers</label>
+          <label class="option"><input type="checkbox" id="include-symbols" checked><span class="custom-check"></span> Symbols</label>
+        </div>
+        <button class="primary-button" id="generate" type="button"><span aria-hidden="true">✧</span> Generate secure password</button>
+        <div class="generated-wrap" id="generated-wrap" hidden>
+          <div class="generated-heading"><span class="field-label">Generated password</span><span class="generated-tag">READY</span></div>
+          <div class="generated-field">
+            <output id="generated-password" aria-live="polite"></output>
+            <button class="icon-button" id="copy-password" type="button" aria-label="Copy generated password">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+          </div>
+        </div>
+        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <footer class="footer">
+      <span>Built with care for a safer digital life.</span>
+      <span class="footer-right">SECUREPASS <span aria-hidden="true">·</span> CLIENT-SIDE ONLY</span>
+    </footer>
+  </main>
 </body>
 </html>
